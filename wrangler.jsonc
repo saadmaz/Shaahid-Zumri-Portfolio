@@ -2,8 +2,5 @@
   "name": "shaahid-zumri",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "not_found_handling": "single-page-application" },
-  "routes": [
-    { "pattern": "shaahidzumri.com", "custom_domain": true },
-    { "pattern": "www.shaahidzumri.com", "custom_domain": true }
-  ]
+  "routes": [{ "pattern": "shaahidzumri.com", "custom_domain": true }, { "pattern": "www.shaahidzumri.com", "custom_domain": true }]
 }
