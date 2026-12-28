@@ -8,7 +8,7 @@ const CAUGHT = PASSES[3] + FLIGHT;
 const DIVE = 10.5;
 const TRY = 10.95;
 const WIPE = 13.6;
-const LOOP = 14.1;
+export const LOOP = 14.1;
 const STRIDE = 330;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -42,9 +42,14 @@ function run(phase, lean = 0.3) {
   return {
     lean,
     height: Math.max(reach(thighN, shinN), reach(thighF, shinF)) + 8 + 5 * Math.abs(Math.cos(phase)),
-    thighN, shinN, thighF, shinF,
-    armN: -0.1 - swing, foreN: 1.4 - swing,
-    armF: -0.1 + swing, foreF: 1.4 + swing,
+    thighN,
+    shinN,
+    thighF,
+    shinF,
+    armN: -0.1 - swing,
+    foreN: 1.4 - swing,
+    armF: -0.1 + swing,
+    foreF: 1.4 + swing,
   };
 }
 
@@ -180,12 +185,32 @@ const IMPACTS = [
 
 const THEMES = {
   night: {
-    sky: ["#0b1524", "#16304a"], stand: "#0e1c2e", standEdge: "#23405e", crowd: ["#2b4a6b", "#3a5e84", "#1f3853", "#56789c", "#ff6a2b"],
-    grass: ["#1d6b43", "#1a613c"], line: "#eaf5ec", board: "#0a1420", boardText: "#f6efe0", lamp: "#fff6d8", mast: "#2a4562", beam: 0.16, shadow: "rgb(4 20 14 / 0.4)",
+    sky: ["#0b1524", "#16304a"],
+    stand: "#0e1c2e",
+    standEdge: "#23405e",
+    crowd: ["#2b4a6b", "#3a5e84", "#1f3853", "#56789c", "#ff6a2b"],
+    grass: ["#1d6b43", "#1a613c"],
+    line: "#eaf5ec",
+    board: "#0a1420",
+    boardText: "#f6efe0",
+    lamp: "#fff6d8",
+    mast: "#2a4562",
+    beam: 0.16,
+    shadow: "rgb(4 20 14 / 0.4)",
   },
   day: {
-    sky: ["#f7f0df", "#fbdcb4"], stand: "#e9d9ba", standEdge: "#cdb78e", crowd: ["#c9a878", "#b98f5e", "#dcc49c", "#8fa3a0", "#ff6a2b"],
-    grass: ["#4bab5f", "#43a057"], line: "#ffffff", board: "#17263a", boardText: "#f7f0df", lamp: "#ffffff", mast: "#bfa97f", beam: 0, shadow: "rgb(20 60 30 / 0.3)",
+    sky: ["#f7f0df", "#fbdcb4"],
+    stand: "#e9d9ba",
+    standEdge: "#cdb78e",
+    crowd: ["#c9a878", "#b98f5e", "#dcc49c", "#8fa3a0", "#ff6a2b"],
+    grass: ["#4bab5f", "#43a057"],
+    line: "#ffffff",
+    board: "#17263a",
+    boardText: "#f7f0df",
+    lamp: "#ffffff",
+    mast: "#bfa97f",
+    beam: 0,
+    shadow: "rgb(20 60 30 / 0.3)",
   },
 };
 
@@ -277,15 +302,24 @@ function skeleton(pose) {
     return [hip, knee, along(knee, shin, SHIN)];
   };
   return {
-    hip, chest, head, tilt,
-    armN: arm(pose.armN, pose.foreN, -2), armF: arm(pose.armF, pose.foreF, 5),
-    legN: leg(pose.thighN, pose.shinN), legF: leg(pose.thighF, pose.shinF),
+    hip,
+    chest,
+    head,
+    tilt,
+    armN: arm(pose.armN, pose.foreN, -2),
+    armF: arm(pose.armF, pose.foreF, 5),
+    legN: leg(pose.thighN, pose.shinN),
+    legF: leg(pose.thighF, pose.shinF),
   };
 }
 
 const ballSpot = ({ pose, hero }) => {
   const { armN, armF, chest } = skeleton(pose);
-  return hero && pose.lean < 0.8 ? [armF[2][0] + 1, armF[2][1] - 6] : hero ? [armN[2][0] + 8, armN[2][1] - 2] : [(armN[2][0] + armF[2][0]) / 2 + 5, Math.max(chest[1], (armN[2][1] + armF[2][1]) / 2 - 4)];
+  return hero && pose.lean < 0.8
+    ? [armF[2][0] + 1, armF[2][1] - 6]
+    : hero
+      ? [armN[2][0] + 8, armN[2][1] - 2]
+      : [(armN[2][0] + armF[2][0]) / 2 + 5, Math.max(chest[1], (armN[2][1] + armF[2][1]) / 2 - 4)];
 };
 
 function drawPlayer(ctx, player) {
@@ -539,7 +573,7 @@ export function createMatch(ctx) {
     ctx.fillStyle = theme.line;
     ctx.fillRect(0, groundY(0.615), width, 2.5);
     for (const depth of [0.79, 0.985]) {
-      for (let x = Math.floor(first * band / 210) * 210; x < last * band; x += 210) {
+      for (let x = Math.floor((first * band) / 210) * 210; x < last * band; x += 210) {
         const at = toX(x, depth);
         if (at > -120 && at < width) ctx.fillRect(at, groundY(depth), 90 * depth * unit, 4 * depth);
       }
@@ -683,7 +717,10 @@ export function createMatch(ctx) {
       const skew = height * 0.25;
       const span = width + skew * 2;
       const x = -skew + sweep * span * 1.05;
-      [["#ffd23f", 0.05], ["#ff5b1f", 0]].forEach(([fill, extra]) => {
+      [
+        ["#ffd23f", 0.05],
+        ["#ff5b1f", 0],
+      ].forEach(([fill, extra]) => {
         ctx.fillStyle = fill;
         ctx.beginPath();
         ctx.moveTo(x - extra * width + skew - skew, 0);
@@ -712,3 +749,6 @@ export function createMatch(ctx) {
 
 /** A moment worth showing when animation is switched off: Shaahid running clear with the ball. */
 export const STILL = 7.2;
+
+/** The parts of the move that have to obey the laws of the game; used by the tests. */
+export const move = { PASSES, FLIGHT, TRY, TRY_LINE, attacker, hero };
