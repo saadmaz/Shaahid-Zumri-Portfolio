@@ -8,7 +8,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let clock = still ? STILL : 0;
 let last = 0;
-let request = 0;
 
 const paint = () => match.draw(clock);
 const loop = (now) => {
@@ -16,7 +15,7 @@ const loop = (now) => {
   clock += Math.min(0.05, (now - last) / 1000);
   last = now;
   paint();
-  request = requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 };
 const resize = () => {
   const ratio = Math.min(devicePixelRatio, 1.5);
@@ -31,7 +30,7 @@ const resize = () => {
 match.setTheme(root.dataset.theme);
 new ResizeObserver(resize).observe(canvas);
 document.fonts.load('italic 800 20px "Barlow Condensed"').then(paint, () => {});
-if (!still) request = requestAnimationFrame(loop);
+if (!still) requestAnimationFrame(loop);
 
 document.querySelector(".switch").addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
